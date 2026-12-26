@@ -36,7 +36,16 @@ svg{width:9rem;display:block;margin:auto;fill:none;stroke-linecap:round;stroke-l
 .stop{background:var(--warn);border-radius:1rem;padding:1rem}
 #days{display:grid;grid-template-columns:repeat(auto-fit,minmax(4.2rem,1fr));gap:.5rem}#days span{display:block;min-height:1.6rem}
 a{color:var(--g)}
-#auth,body.in #auth,body.out>:not(#auth){display:none}body.out #auth{display:block}
+#auth,
+body.in #auth,
+body.out>:not(#auth):not(#publicIntro) {
+  display: none;
+}
+
+body.out #auth,
+body.out #publicIntro {
+  display: block;
+}
 #auth label.f{display:block;margin:.8rem 0;font-weight:700}#auth input{display:block;width:100%;font:inherit;padding:.6rem;border-radius:.6rem;border:2px solid var(--line);background:var(--card);color:var(--ink)}[hidden]{display:none!important}
 .shot{display:block;width:100%;height:16rem;object-fit:contain;background:#fff;max-width:24rem;margin:auto;border-radius:.8rem}#detail{max-width:40rem}#detail li{margin:.4rem 0}#detail .box{margin:1rem 0}
 svg.person{width:100%;max-width:15rem;height:auto}
@@ -534,7 +543,373 @@ nav a[aria-current]{background:var(--g);color:var(--on)}
   color: #172E40;
   white-space: nowrap;
 }
+
+/* =====================================
+   STHAIRYA PUBLIC LANDING PAGE
+===================================== */
+
+#publicIntro {
+  display: none;
+}
+
+body.out #publicIntro {
+  display: block;
+}
+
+.public-intro {
+  max-width: none;
+  width: 100%;
+  margin: 0;
+  padding: 2.5rem 1.5rem;
+  background: #F3F7F6;
+  color: #183548;
+}
+
+.public-shell {
+  max-width: 1180px;
+  margin: auto;
+}
+
+/* Brand */
+
+.public-brand {
+  display: flex;
+  align-items: center;
+  gap: .8rem;
+  margin-bottom: 3rem;
+}
+
+.public-brand img {
+  width: 65px;
+  height: 65px;
+  object-fit: contain;
+  margin: 0;
+}
+
+.public-brand strong {
+  display: block;
+  font-size: 1.7rem;
+  color: #183548;
+}
+
+.public-brand small {
+  display: block;
+  color: #66818E;
+  font-size: .65rem;
+  font-weight: 800;
+  letter-spacing: .1em;
+}
+
+/* Hero */
+
+.public-hero {
+  max-width: 850px;
+  padding: 2rem 0 3.5rem;
+}
+
+.public-label {
+  display: inline-block;
+  color: #12869A;
+  font-size: .78rem;
+  font-weight: 800;
+  letter-spacing: .13em;
+}
+
+.public-hero h1 {
+  max-width: 750px;
+  font-size: clamp(2.5rem, 6vw, 4.5rem);
+  line-height: 1.08;
+  letter-spacing: -.045em;
+  color: #183548;
+  margin: 1rem 0;
+}
+
+.public-lead {
+  max-width: 650px;
+  font-size: 1.1rem;
+  color: #607581;
+  line-height: 1.8;
+}
+
+.public-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 1rem;
+  margin-top: 2rem;
+}
+
+.public-button {
+  display: inline-block;
+  padding: .9rem 1.5rem;
+  background: #12869A;
+  color: white;
+  border: 2px solid #12869A;
+  border-radius: .65rem;
+  text-decoration: none;
+  font-weight: 700;
+}
+
+.public-button:hover {
+  background: #0C6879;
+  color: white;
+}
+
+.public-secondary {
+  color: #183548;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+/* Feature cards */
+
+.public-features {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 1rem;
+  margin: 1rem 0 3rem;
+}
+
+.public-card {
+  background: white;
+  border: 1px solid #E2E9E9;
+  border-radius: 1rem;
+  padding: 1.3rem;
+}
+
+.public-icon {
+  display: block;
+  font-size: 2rem;
+  margin-bottom: .8rem;
+}
+
+.public-card h2 {
+  font-size: 1.15rem;
+  color: #183548;
+}
+
+.public-card p {
+  color: #667984;
+  font-size: .9rem;
+  line-height: 1.7;
+}
+
+/* About section */
+
+.public-about {
+  background: #E5F0EF;
+  padding: 2rem;
+  border-radius: 1rem;
+  margin-bottom: 2rem;
+}
+
+.public-about h2 {
+  color: #183548;
+}
+
+.public-about p {
+  max-width: 800px;
+  color: #526D78;
+  line-height: 1.8;
+}
+
+.public-about .public-button {
+  margin-top: .8rem;
+}
+
+/* Disclaimer */
+
+.public-disclaimer {
+  border-top: 1px solid #D5E2E1;
+  padding-top: 1rem;
+}
+
+.public-disclaimer p {
+  color: #72838A;
+  font-size: .8rem;
+}
+
+/* Responsive layout */
+
+@media(max-width: 850px) {
+  .public-features {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media(max-width: 500px) {
+  .public-intro {
+    padding: 1.2rem;
+  }
+
+  .public-features {
+    grid-template-columns: 1fr;
+  }
+
+  .public-brand {
+    margin-bottom: 2rem;
+  }
+
+  .public-hero {
+    padding: 1rem 0 2rem;
+  }
+
+  .public-about {
+    padding: 1.2rem;
+  }
+}
+
 </style></head><body class="out">
+
+<!-- STHAIRYA PUBLIC LANDING PAGE -->
+
+<section id="publicIntro" class="public-intro">
+
+  <div class="public-shell">
+
+    <div class="public-brand">
+      <img src="./sthairya-logo.webp"
+           alt="Sthairya logo">
+
+      <div>
+        <strong>Sthairya</strong>
+        <small>WELLNESS &amp; MOVEMENT</small>
+      </div>
+    </div>
+
+    <div class="public-hero">
+
+      <span class="public-label">
+        WELLNESS STARTS WITH MOVEMENT
+      </span>
+
+      <h1>
+        Build strength.
+        Find your balance.
+        Keep moving.
+      </h1>
+
+      <p class="public-lead">
+        Welcome to Sthairya — a simple wellness
+        platform designed to help older adults
+        explore gentle exercises, improve balance
+        and maintain an active lifestyle.
+      </p>
+
+      <div class="public-actions">
+
+        <a href="#auth" class="public-button">
+          Get Started →
+        </a>
+
+        <a href="#publicFeatures" class="public-secondary">
+          Explore Features
+        </a>
+
+      </div>
+
+    </div>
+
+    <div id="publicFeatures" class="public-features">
+
+      <article class="public-card">
+
+        <span class="public-icon">🏃</span>
+
+        <h2>Leg Strength</h2>
+
+        <p>
+          Explore simple leg-strength exercises
+          with step-by-step instructions and
+          easier exercise variations.
+        </p>
+
+      </article>
+
+      <article class="public-card">
+
+        <span class="public-icon">⚖️</span>
+
+        <h2>Balance Training</h2>
+
+        <p>
+          Discover balance exercises that help
+          practise stability and coordination
+          during everyday movement.
+        </p>
+
+      </article>
+
+      <article class="public-card">
+
+        <span class="public-icon">🎧</span>
+
+        <h2>Guided Sessions</h2>
+
+        <p>
+          Follow exercises one at a time with
+          instructions, demonstrations and
+          optional read-aloud guidance.
+        </p>
+
+      </article>
+
+      <article class="public-card">
+
+        <span class="public-icon">🏆</span>
+
+        <h2>Activity Progress</h2>
+
+        <p>
+          Track completed exercises, collect
+          activity points and monitor your
+          weekly consistency.
+        </p>
+
+      </article>
+
+    </div>
+
+    <div class="public-about">
+
+      <h2>Movement for a healthier lifestyle</h2>
+
+      <p>
+        Sthairya encourages people to make movement
+        a regular part of their lifestyle through
+        accessible exercise information,
+        guided sessions and personal progress tracking.
+      </p>
+
+      <p>
+        Start at a comfortable level, use appropriate
+        support and allow time for rest.
+      </p>
+
+      <a href="#auth" class="public-button">
+        Join Sthairya →
+      </a>
+
+    </div>
+
+    <div class="public-disclaimer">
+
+      <p>
+        Sthairya provides general educational
+        exercise information and is not a substitute
+        for medical advice. Consult a healthcare
+        professional before beginning a new exercise
+        routine when appropriate.
+      </p>
+
+    </div>
+
+  </div>
+
+</section>
+
+<!-- EXISTING LOGIN SECTION CONTINUES BELOW -->
+
 <section id="auth" style="max-width:30rem"><h1>Steady Steps</h1><p>Safe leg-strength and balance exercises for your park walk.</p><p id="msg" role="status"></p>
 <form id="login" class="box" novalidate><h2>Log in</h2><label class="f">Mobile number<input id="lm" type="tel" inputmode="numeric" maxlength="10" autocomplete="tel-national"></label><div class="row"><button class="main">Log in</button><button type="button" id="new">New user? Register</button></div></form>
 <form id="reg" class="box" hidden><h2>Your details</h2><label class="f">Name<input id="name" required maxlength="40" autocomplete="name"></label><label class="f">Age (years)<input id="age" type="number" required min="40" max="110"></label><label class="f">Height (cm)<input id="height" type="number" required min="100" max="220"></label><label class="f">Present weight (kg)<input id="weight" type="number" required min="30" max="200" step="0.1"></label><label class="f">Mobile number<input id="mobile" type="tel" inputmode="numeric" required maxlength="10" pattern="[6-9][0-9]{9}"></label><p>Your details stay in this browser on this device. Anyone using this device can see them.</p><div class="row"><button class="main">Save and continue</button><button type="button" id="have">Back to log in</button></div></form></section>
