@@ -1915,5 +1915,11 @@ $('#detail').innerHTML=`<a class="btn" href="#exercises">← Back to exercises</
 $('#read').onclick=()=>{if(!window.speechSynthesis)return;speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(`${e.n}. ${dose(e)}. ${e.s.join(' ')}`);u.rate=.85;speechSynthesis.speak(u)};
 }
 addEventListener('hashchange',()=>{window.speechSynthesis&&speechSynthesis.cancel();route()});
-const cur=users()[get('current',null)];if(cur)enter(cur);else screen('login');route();
+// Show the public homepage when the website opens
+document.body.className = 'out';
+
+$('#login').hidden = false;
+$('#reg').hidden = true;
+
+route();
 </script></body></html>
