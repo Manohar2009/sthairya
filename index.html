@@ -38,14 +38,25 @@ svg{width:9rem;display:block;margin:auto;fill:none;stroke-linecap:round;stroke-l
 a{color:var(--g)}
 #auth,
 body.in #auth,
-body.out>:not(#auth):not(#publicIntro) {
+body.out > :not(#auth):not(#publicIntro) {
   display: none;
 }
 
-body.out #auth,
+/* Show homepage by default */
 body.out #publicIntro {
   display: block;
 }
+
+/* Show login interface after Get Started */
+body.out.show-login #publicIntro {
+  display: none;
+}
+
+body.out.show-login #auth {
+  display: block;
+}
+
+
 #auth label.f{display:block;margin:.8rem 0;font-weight:700}#auth input{display:block;width:100%;font:inherit;padding:.6rem;border-radius:.6rem;border:2px solid var(--line);background:var(--card);color:var(--ink)}[hidden]{display:none!important}
 .shot{display:block;width:100%;height:16rem;object-fit:contain;background:#fff;max-width:24rem;margin:auto;border-radius:.8rem}#detail{max-width:40rem}#detail li{margin:.4rem 0}#detail .box{margin:1rem 0}
 svg.person{width:100%;max-width:15rem;height:auto}
@@ -798,9 +809,9 @@ body.out #publicIntro {
 
       <div class="public-actions">
 
-        <a href="#auth" class="public-button">
-          Get Started →
-        </a>
+        <a href="#auth" class="public-button" id="getStarted">
+  Get Started →
+</a>
 
         <a href="#publicFeatures" class="public-secondary">
           Explore Features
@@ -910,7 +921,9 @@ body.out #publicIntro {
 
 <!-- EXISTING LOGIN SECTION CONTINUES BELOW -->
 
-<section id="auth" style="max-width:30rem"><h1>Steady Steps</h1><p>Safe leg-strength and balance exercises for your park walk.</p><p id="msg" role="status"></p>
+<section id="auth" style="max-width:30rem"><a href="#publicIntro" id="backHome" class="public-secondary">
+  ← Back to Home
+</a><h1>Steady Steps</h1><p>Safe leg-strength and balance exercises for your park walk.</p><p id="msg" role="status"></p>
 <form id="login" class="box" novalidate><h2>Log in</h2><label class="f">Mobile number<input id="lm" type="tel" inputmode="numeric" maxlength="10" autocomplete="tel-national"></label><div class="row"><button class="main">Log in</button><button type="button" id="new">New user? Register</button></div></form>
 <form id="reg" class="box" hidden><h2>Your details</h2><label class="f">Name<input id="name" required maxlength="40" autocomplete="name"></label><label class="f">Age (years)<input id="age" type="number" required min="40" max="110"></label><label class="f">Height (cm)<input id="height" type="number" required min="100" max="220"></label><label class="f">Present weight (kg)<input id="weight" type="number" required min="30" max="200" step="0.1"></label><label class="f">Mobile number<input id="mobile" type="tel" inputmode="numeric" required maxlength="10" pattern="[6-9][0-9]{9}"></label><p>Your details stay in this browser on this device. Anyone using this device can see them.</p><div class="row"><button class="main">Save and continue</button><button type="button" id="have">Back to log in</button></div></form></section>
 
@@ -1802,7 +1815,36 @@ cards('all');document.querySelectorAll('[data-f]').forEach(x=>x.setAttribute('ar
 function enter(u){me=u;$('#search').value='';panel(false);set('current',u.mobile);document.body.className='in';
 document.querySelectorAll('.q input[id^=q]').forEach((x,i)=>x.checked=!!me.flags?.includes(i));
 wk=get('week_'+me.mobile,{m:monday(),d:[]});if(wk.m!==monday())wk={m:monday(),d:[]};result();week();refresh();scrollTo(0,0)}
-function screen(id){document.body.className='out';document.querySelectorAll('#auth form').forEach(f=>f.hidden=f.id!==id);$('#msg').textContent=''}
+function screen(id) {
+  document.body.className = 'out show-login';
+
+  document.querySelectorAll('#auth form').forEach(form => {
+    form.hidden = form.id !== id;
+  });
+
+  $('#msg').textContent = '';
+}
+$('#getStarted').addEventListener('click', function(e) {
+  e.preventDefault();
+
+  screen('login');
+
+  window.scrollTo({
+    top: 0,
+    behavior: 'smooth'
+  });
+});
+// BACK TO HOME BUTTON
+$('#backHome').addEventListener('click', function(e) {
+  e.preventDefault();
+
+  document.body.className = 'out';
+
+  window.scrollTo({
+    top: 0,
+    behavior: 'smooth'
+  });
+});
 const mobileOk=m=>/^[6-9]\d{9}$/.test(m);
 $('#login').onsubmit=e=>{e.preventDefault();const m=$('#lm').value.trim();if(!mobileOk(m)){$('#msg').textContent='Enter a 10-digit mobile number.';return}
 const u=users()[m]||mem[m];if(u)enter(u);else{$('#reg').reset();$('#mobile').value=m;screen('reg');$('#msg').textContent='You are new here. Please register.'}};
